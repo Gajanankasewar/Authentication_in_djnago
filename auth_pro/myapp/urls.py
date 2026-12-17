@@ -9,4 +9,6 @@ urlpatterns = [
     path('signin/',views.signin),
     path('signcheck/',views.signcheck),
     path('signout/',views.signout),
+    path('reset/',views.reset),
+    path('reset_pass/',views.reset_pass),
 ]

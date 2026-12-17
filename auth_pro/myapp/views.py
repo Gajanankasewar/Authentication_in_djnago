@@ -47,3 +47,21 @@ def signout(request):
     logout(request)
     # return redirect("/signin")
     return HttpResponse("Logout Successfull")
+
+def reset(reauest):
+    return render(reauest,"reset.html")
+
+def reset_pass(request):
+    if request.method=="POST":
+        us=request.POST["username"]
+        op=request.POST["old_password"]
+        np=request.POST["new_password"]
+
+        data=authenticate(username=us,password=op)
+        if data:
+            data.set_password(np)
+            data.save()
+
+            return HttpResponse("password Reset Successfully")
+        else:
+            return HttpResponse("Failed")
