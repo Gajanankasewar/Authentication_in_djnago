@@ -64,4 +64,4 @@ def reset_pass(request):
 
             return HttpResponse("password Reset Successfully")
         else:
-            return HttpResponse("Failed")
+            return HttpResponse("Failed") 
